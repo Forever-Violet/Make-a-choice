@@ -1,0 +1,21 @@
+{
+  "main": "index.html",
+  "preload": "preload/services.js",
+  "logo": "logo.png",
+  "development": {
+    "main": "http://localhost:5173"
+  },
+  "features": [
+    {
+      "code": "choose",
+      "explain": "帮你做选择：转盘、随机方块、骰子等多种方式",
+      "cmds": [
+        "转盘",
+        "决定",
+        "抽奖",
+        "选择",
+        "choose"
+      ]
+    }
+  ]
+}
