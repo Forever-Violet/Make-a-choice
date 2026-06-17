@@ -16,7 +16,6 @@ const COLORS = [
 const templates = ref([])
 const currentTemplateId = ref(null)
 const editingOptionIndex = ref(-1)
-const editingTemplateName = ref('')
 const toastMsg = ref('')
 
 // 模板表单
@@ -49,7 +48,7 @@ const wheelCanvas = ref(null)
 // 统计面板
 const showStats = ref(false)
 
-// ==================== 持久化（localStorage + uTools DB） ====================
+// ==================== 持久化（localStorage + uTools dbStorage） ====================
 function flashToast(msg) {
   toastMsg.value = msg
   setTimeout(() => { toastMsg.value = '' }, 2000)
@@ -58,25 +57,37 @@ function flashToast(msg) {
 function saveTemplates() {
   const json = JSON.stringify(templates.value)
   localStorage.setItem(DB_KEY, json)
-  // 同步到 uTools DB（如果可用）
-  if (window.utools && window.utools.db) {
+  console.log('[save] localStorage ✔')
+  // 写入 uTools dbStorage
+  if (window.utools && window.utools.dbStorage) {
     try {
-      const existing = window.utools.db.get(DB_KEY)
-      const doc = { _id: DB_KEY, data: templates.value }
-      if (existing && existing._rev) doc._rev = existing._rev
-      window.utools.db.put(doc)
-    } catch (e) { /* 静默失败，localStorage 作为兜底 */ }
+      // JSON 序列化脱去 Vue 响应式 Proxy，否则 structured clone 报错
+      window.utools.dbStorage.setItem(DB_KEY, JSON.parse(JSON.stringify(templates.value)))
+      // 回读验证
+      const verify = window.utools.dbStorage.getItem(DB_KEY)
+      console.log('[save] dbStorage ✔, verify:', verify ? `got ${verify.length} templates` : 'null')
+    } catch (e) {
+      console.error('[save] dbStorage ✘ error:', e.message || e)
+    }
+  } else {
+    console.warn('[save] dbStorage ✘ not available. utools:', !!window.utools, 'utools.dbStorage:', !!window.utools?.dbStorage)
   }
 }
 
 function loadTemplates() {
   let data = null
-  // 优先从 uTools DB 加载
-  if (window.utools && window.utools.db) {
+  let source = 'none'
+  // 优先从 uTools dbStorage 加载（个人数据面板可见）
+  if (window.utools && window.utools.dbStorage) {
     try {
-      const doc = window.utools.db.get(DB_KEY)
-      if (doc && doc.data) data = doc.data
-    } catch (e) { /* fallback */ }
+      data = window.utools.dbStorage.getItem(DB_KEY)
+      console.log('[load] dbStorage:', data ? `got ${data.length} templates` : 'null')
+      if (data) source = 'dbStorage'
+    } catch (e) {
+      console.error('[load] dbStorage error:', e.message || e)
+    }
+  } else {
+    console.warn('[load] dbStorage not available. utools:', !!window.utools, 'utools.dbStorage:', !!window.utools?.dbStorage)
   }
   // 没拿到则用 localStorage
   if (!data) {
@@ -84,11 +95,15 @@ function loadTemplates() {
     if (raw) {
       try { data = JSON.parse(raw) } catch (e) { data = null }
     }
+    console.log('[load] localStorage:', data ? `got ${data.length} templates` : 'null')
+    if (data) source = 'localStorage'
   }
-  // 如果 uTools DB 有数据但 localStorage 没有，同步一下
+  // 如果 dbStorage 有数据但 localStorage 没有，同步一下
   if (data && !localStorage.getItem(DB_KEY)) {
     localStorage.setItem(DB_KEY, JSON.stringify(data))
+    console.log('[load] synced dbStorage → localStorage')
   }
+  console.log('[load] final source:', source, '| total templates:', data?.length || 0)
   templates.value = Array.isArray(data) && data.length > 0 ? data : []
   if (templates.value.length === 0) {
     templates.value = [{
@@ -200,6 +215,13 @@ function cancelEditOption() {
   editOptionText.value = ''
 }
 
+function resetStats() {
+  if (!currentTemplate.value) return
+  currentTemplate.value.options.forEach(o => o.count = 0)
+  saveTemplates()
+  flashToast('统计数据已重置')
+}
+
 // ==================== 计算属性 ====================
 const currentTemplate = computed(() => {
   return templates.value.find(t => t.id === currentTemplateId.value) || null
@@ -230,7 +252,13 @@ function clearResult() {
 // ==================== 模式1: 转盘（修复坐标BUG + 停住指针） ====================
 function drawWheel() {
   const canvas = wheelCanvas.value
-  if (!canvas || options.value.length < 2) return
+  if (!canvas) return
+  // 选项不足时清空画布，避免残留上一个模板的转盘
+  if (options.value.length < 2) {
+    const ctx = canvas.getContext('2d')
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    return
+  }
   const ctx = canvas.getContext('2d')
   const dpr = window.devicePixelRatio || 1
   const size = 320
@@ -411,6 +439,11 @@ function rollDice() {
 
 // ==================== 生命周期 ====================
 onMounted(() => {
+  console.log('[init] ===== 帮你选择 启动 =====')
+  console.log('[init] window.utools:', typeof window.utools !== 'undefined')
+  console.log('[init] utools.dbStorage:', typeof window.utools?.dbStorage !== 'undefined')
+  console.log('[init] utools.db:', typeof window.utools?.db !== 'undefined')
+  console.log('[init] localStorage key:', localStorage.getItem(DB_KEY) ? 'exists' : 'none')
   loadTemplates()
   nextTick(() => {
     if (activeMode.value === 'wheel') drawWheel()
@@ -497,6 +530,7 @@ const maxCount = computed(() => {
         <span v-if="currentTemplate">{{ currentTemplate.name }}</span>
         <span v-else>统计</span>
         <span class="stats-hint">(双击列表项可编辑，模板双击标题可重命名)</span>
+        <button class="btn-reset" @click="resetStats" title="重置所有统计次数">🔄 重置</button>
       </h3>
       <div v-if="currentTemplate && currentTemplate.options.length > 0" class="stats-list">
         <div v-for="(opt, i) in currentTemplate.options" :key="i" class="stats-item">
@@ -676,6 +710,8 @@ const maxCount = computed(() => {
 .stats-panel { margin: 10px 16px; padding: 14px 16px; background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
 .stats-panel h3 { margin: 0 0 10px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
 .stats-hint { font-size: 11px; color: var(--text-secondary); font-weight: 400; }
+.btn-reset { margin-left: auto; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text-secondary); cursor: pointer; font-size: 11px; transition: all var(--transition); line-height: 1.5; }
+.btn-reset:hover { border-color: var(--danger); color: var(--danger); background: var(--bg-card); }
 .stats-list { display: flex; flex-direction: column; gap: 5px; max-height: 260px; overflow-y: auto; }
 .stats-item { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
 .stats-rank { width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; }

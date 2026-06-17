@@ -9,6 +9,9 @@
     {
       "code": "choose",
       "explain": "帮你做选择：转盘、随机方块、骰子等多种方式",
+      "features": {
+        "dbStorage": true
+      },
       "cmds": [
         "转盘",
         "决定",
