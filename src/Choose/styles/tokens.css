@@ -1,0 +1,308 @@
+/**
+ * 设计令牌 + 基础样式。
+ * 视觉基调：现代、清新 —— 大留白、柔和阴影、低饱和渐变、圆润几何。
+ * 所有颜色只在这里定义一次，组件一律引用变量，主题切换零成本。
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* 背景与表面 */
+  --c-bg: #f2f7fd;
+  --c-bg-tint: #e6f0fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7fafe;
+  --c-surface-3: #ecf3fb;
+  --c-glass: rgba(255, 255, 255, 0.72);
+
+  /* 文字 */
+  --c-text: #0f172a;
+  --c-text-2: #55637a;
+  --c-text-3: #90a0b7;
+  --c-text-inverse: #ffffff;
+
+  /* 描边 */
+  --c-border: #e3ecf8;
+  --c-border-strong: #cfdff2;
+
+  /* 主色与辅助色 */
+  --c-primary: #3b82f6;
+  --c-primary-hover: #2563eb;
+  --c-primary-ink: #1d4ed8;
+  --c-primary-soft: #e8f1fe;
+  --c-accent: #06b6d4;
+  --c-violet: #8b5cf6;
+  --c-success: #10b981;
+  --c-warn: #f59e0b;
+  --c-danger: #f43f5e;
+  --c-danger-soft: #feecef;
+
+  /* 渐变 */
+  --grad-primary: linear-gradient(135deg, #3b82f6 0%, #22b8e6 100%);
+  --grad-brand: linear-gradient(120deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #f6fafe 100%);
+
+  /* 背景柔光球，随主题变化 */
+  --halo-a: rgba(59, 130, 246, 0.14);
+  --halo-b: rgba(6, 182, 212, 0.14);
+  --halo-c: rgba(139, 92, 246, 0.12);
+
+  /* 阴影：全部使用带蓝调的柔和阴影，避免"脏灰" */
+  --shadow-xs: 0 1px 2px rgba(23, 58, 108, 0.06);
+  --shadow-sm: 0 2px 8px rgba(23, 58, 108, 0.07);
+  --shadow-md: 0 6px 20px rgba(23, 58, 108, 0.09);
+  --shadow-lg: 0 16px 40px rgba(23, 58, 108, 0.14);
+  --shadow-glow: 0 8px 28px rgba(59, 130, 246, 0.32);
+
+  /* 圆角 */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.16s;
+  --dur: 0.26s;
+  --dur-slow: 0.42s;
+
+  --font-sans: "PingFang SC", "Microsoft YaHei", "HarmonyOS Sans SC", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+/**
+ * 深色模式只覆盖「非颜色」的观感差异（阴影更深、危险色柔化），
+ * 具体配色由 themes.css 里各主题的深色分支负责。
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-danger-soft: rgba(244, 63, 94, 0.14);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.42);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ---------------- 基础重置（仅作用于插件内部） ---------------- */
+
+.choose-app,
+.choose-app * {
+  box-sizing: border-box;
+}
+
+.choose-app button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.choose-app input,
+.choose-app textarea {
+  font-family: inherit;
+}
+
+.choose-app :focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+/* ---------------- 通用控件 ---------------- */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.ui-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-btn--primary {
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.ui-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+}
+
+.ui-btn--primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.ui-btn--ghost {
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border);
+  color: var(--c-text-2);
+}
+
+.ui-btn--ghost:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  color: var(--c-primary-ink);
+  background: var(--c-primary-soft);
+}
+
+.ui-btn--danger {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+.ui-btn--danger:hover:not(:disabled) {
+  background: var(--c-danger);
+  color: #fff;
+}
+
+.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 16px;
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border);
+  transition: all var(--dur) var(--ease-out);
+}
+
+.ui-icon-btn:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  transform: translateY(-1px) scale(1.04);
+}
+
+.ui-icon-btn.is-on {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+
+.ui-field {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--c-border);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: 13px;
+  transition: all var(--dur) var(--ease-out);
+}
+
+.ui-field::placeholder {
+  color: var(--c-text-3);
+}
+
+.ui-field:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  background: var(--c-surface);
+  box-shadow: 0 0 0 4px var(--c-primary-soft);
+}
+
+.ui-panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------------- 滚动条 ---------------- */
+
+.choose-app ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.choose-app ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.choose-app ::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: var(--r-pill);
+}
+
+.choose-app ::-webkit-scrollbar-thumb:hover {
+  background: var(--c-text-3);
+}
+
+/* ---------------- 共享动画 ---------------- */
+
+@keyframes ui-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  70% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ui-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choose-app *,
+  .choose-app *::before,
+  .choose-app *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

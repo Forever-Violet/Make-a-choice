@@ -1,4 +1,7 @@
 {
+  "pluginName": "帮你选择",
+  "description": "四种随机方式（幸运转盘 / 随机方块 / CS 开箱 / 塔罗牌），给选择困难一个痛快答案。支持多场景模板、权重调节、抽取统计与历史记录。",
+  "version": "2.0.0",
   "main": "index.html",
   "preload": "preload/services.js",
   "logo": "logo.png",
@@ -8,16 +11,20 @@
   "features": [
     {
       "code": "choose",
-      "explain": "帮你做选择：转盘、随机方块、骰子等多种方式",
+      "explain": "帮你做选择：幸运转盘、随机方块、CS 开箱、塔罗牌四种玩法，可给选项设权重，自动统计命中次数并保留历史记录",
       "features": {
         "dbStorage": true
       },
       "cmds": [
-        "转盘",
-        "决定",
-        "抽奖",
+        "帮你选择",
+        "选择困难",
         "选择",
-        "choose"
+        "决定",
+        "转盘",
+        "抽奖",
+        "随机",
+        "choose",
+        "random"
       ]
     }
   ]

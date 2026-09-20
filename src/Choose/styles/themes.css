@@ -1,0 +1,329 @@
+/**
+ * 主题包。
+ * 只覆盖「颜色类」令牌；圆角、阴影、动效曲线等结构令牌由 tokens.css 统一提供，
+ * 因此每个主题不会跑偏，切换时也不会有布局跳动。
+ *
+ * 使用方式：在根元素上设置 data-theme="aurora" | "sakura" | "mint" | "dusk" | "graphite"
+ */
+
+/* ==================== 00 奶油 · 与插件图标同源的柔粉（默认） ==================== */
+[data-theme='cream'] {
+  --c-bg: #fdf7f9;
+  --c-bg-tint: #fbeef3;
+  --c-surface: #ffffff;
+  --c-surface-2: #fffafc;
+  --c-surface-3: #fbebf2;
+  --c-glass: rgba(255, 255, 255, 0.76);
+  --c-text: #2e2028;
+  --c-text-2: #7b6470;
+  --c-text-3: #b39ba7;
+  --c-border: #f7e5ed;
+  --c-border-strong: #efcddc;
+  --c-primary: #f472b6;
+  --c-primary-hover: #ec4899;
+  --c-primary-ink: #be185d;
+  --c-primary-soft: #fde9f3;
+  --c-accent: #7cc4f0;
+  --c-violet: #c4a7f7;
+  --grad-primary: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+  --grad-brand: linear-gradient(120deg, #f472b6 0%, #a8c8f0 55%, #c4a7f7 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #fffafc 100%);
+  --shadow-glow: 0 8px 28px rgba(244, 114, 182, 0.3);
+  --halo-a: rgba(244, 114, 182, 0.15);
+  --halo-b: rgba(124, 196, 240, 0.15);
+  --halo-c: rgba(196, 167, 247, 0.13);
+}
+
+/* ==================== 01 极光 · 清新蓝青 ==================== */
+[data-theme='aurora'] {
+  --c-bg: #f2f7fd;
+  --c-bg-tint: #e6f0fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7fafe;
+  --c-surface-3: #ecf3fb;
+  --c-glass: rgba(255, 255, 255, 0.72);
+  --c-text: #0f172a;
+  --c-text-2: #55637a;
+  --c-text-3: #90a0b7;
+  --c-border: #e3ecf8;
+  --c-border-strong: #cfdff2;
+  --c-primary: #3b82f6;
+  --c-primary-hover: #2563eb;
+  --c-primary-ink: #1d4ed8;
+  --c-primary-soft: #e8f1fe;
+  --c-accent: #06b6d4;
+  --c-violet: #8b5cf6;
+  --grad-primary: linear-gradient(135deg, #3b82f6 0%, #22b8e6 100%);
+  --grad-brand: linear-gradient(120deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #f6fafe 100%);
+  --shadow-glow: 0 8px 28px rgba(59, 130, 246, 0.32);
+  --halo-a: rgba(59, 130, 246, 0.14);
+  --halo-b: rgba(6, 182, 212, 0.14);
+  --halo-c: rgba(139, 92, 246, 0.12);
+}
+
+/* ==================== 02 樱花 · 柔美粉 ==================== */
+[data-theme='sakura'] {
+  --c-bg: #fdf5f9;
+  --c-bg-tint: #fbe9f2;
+  --c-surface: #ffffff;
+  --c-surface-2: #fef7fb;
+  --c-surface-3: #fbeaf3;
+  --c-glass: rgba(255, 255, 255, 0.74);
+  --c-text: #2a1520;
+  --c-text-2: #7a5566;
+  --c-text-3: #ad8b9b;
+  --c-border: #f7dfeb;
+  --c-border-strong: #eec4da;
+  --c-primary: #ec4899;
+  --c-primary-hover: #db2777;
+  --c-primary-ink: #be185d;
+  --c-primary-soft: #fdeaf4;
+  --c-accent: #fb7185;
+  --c-violet: #c084fc;
+  --grad-primary: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+  --grad-brand: linear-gradient(120deg, #ec4899 0%, #fb7185 55%, #c084fc 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #fdf6fa 100%);
+  --shadow-glow: 0 8px 28px rgba(236, 72, 153, 0.3);
+  --halo-a: rgba(236, 72, 153, 0.13);
+  --halo-b: rgba(251, 113, 133, 0.13);
+  --halo-c: rgba(192, 132, 252, 0.12);
+}
+
+/* ==================== 03 薄荷 · 清爽绿 ==================== */
+[data-theme='mint'] {
+  --c-bg: #f1faf6;
+  --c-bg-tint: #e3f5ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6fcf9;
+  --c-surface-3: #e8f6ef;
+  --c-glass: rgba(255, 255, 255, 0.74);
+  --c-text: #0c2018;
+  --c-text-2: #4d6b5d;
+  --c-text-3: #8aa79a;
+  --c-border: #dcf0e6;
+  --c-border-strong: #bfe3d2;
+  --c-primary: #10b981;
+  --c-primary-hover: #059669;
+  --c-primary-ink: #047857;
+  --c-primary-soft: #e5f8f0;
+  --c-accent: #06b6d4;
+  --c-violet: #34d399;
+  --grad-primary: linear-gradient(135deg, #34d399 0%, #0d9488 100%);
+  --grad-brand: linear-gradient(120deg, #10b981 0%, #06b6d4 55%, #34d399 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #f5fcf8 100%);
+  --shadow-glow: 0 8px 28px rgba(16, 185, 129, 0.3);
+  --halo-a: rgba(16, 185, 129, 0.13);
+  --halo-b: rgba(6, 182, 212, 0.13);
+  --halo-c: rgba(52, 211, 153, 0.12);
+}
+
+/* ==================== 04 暮色 · 优雅紫 ==================== */
+[data-theme='dusk'] {
+  --c-bg: #f6f4fd;
+  --c-bg-tint: #ece8fa;
+  --c-surface: #ffffff;
+  --c-surface-2: #faf8ff;
+  --c-surface-3: #f0ecfb;
+  --c-glass: rgba(255, 255, 255, 0.74);
+  --c-text: #1a1533;
+  --c-text-2: #5f5878;
+  --c-text-3: #9d96b8;
+  --c-border: #e8e2f8;
+  --c-border-strong: #d3c9f0;
+  --c-primary: #8b5cf6;
+  --c-primary-hover: #7c3aed;
+  --c-primary-ink: #6d28d9;
+  --c-primary-soft: #f0eaff;
+  --c-accent: #6366f1;
+  --c-violet: #a855f7;
+  --grad-primary: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  --grad-brand: linear-gradient(120deg, #8b5cf6 0%, #6366f1 55%, #a855f7 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #faf8ff 100%);
+  --shadow-glow: 0 8px 28px rgba(139, 92, 246, 0.3);
+  --halo-a: rgba(139, 92, 246, 0.14);
+  --halo-b: rgba(99, 102, 241, 0.13);
+  --halo-c: rgba(168, 85, 247, 0.12);
+}
+
+/* ==================== 05 石墨 · 克制极简 ==================== */
+[data-theme='graphite'] {
+  --c-bg: #f5f6f8;
+  --c-bg-tint: #eaecf0;
+  --c-surface: #ffffff;
+  --c-surface-2: #fafbfc;
+  --c-surface-3: #eef0f3;
+  --c-glass: rgba(255, 255, 255, 0.78);
+  --c-text: #111418;
+  --c-text-2: #5a626e;
+  --c-text-3: #939ba6;
+  --c-border: #e4e7ec;
+  --c-border-strong: #cdd2da;
+  --c-primary: #334155;
+  --c-primary-hover: #1e293b;
+  --c-primary-ink: #1e293b;
+  --c-primary-soft: #eceef1;
+  --c-accent: #0ea5e9;
+  --c-violet: #64748b;
+  --grad-primary: linear-gradient(135deg, #475569 0%, #1e293b 100%);
+  --grad-brand: linear-gradient(120deg, #334155 0%, #475569 60%, #0ea5e9 100%);
+  --grad-surface: linear-gradient(160deg, #ffffff 0%, #fafbfc 100%);
+  --shadow-glow: 0 8px 26px rgba(30, 41, 59, 0.26);
+  --halo-a: rgba(51, 65, 85, 0.1);
+  --halo-b: rgba(14, 165, 233, 0.1);
+  --halo-c: rgba(100, 116, 139, 0.1);
+}
+
+/* ==================== 深色适配 ==================== */
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='cream'] {
+    --c-bg: #1b1418;
+    --c-bg-tint: #241a21;
+    --c-surface: #261d23;
+    --c-surface-2: #2f242b;
+    --c-surface-3: #3a2d35;
+    --c-glass: rgba(40, 30, 36, 0.78);
+    --c-text: #fbeef4;
+    --c-text-2: #d3b4c2;
+    --c-text-3: #a08491;
+    --c-border: #3a2b34;
+    --c-border-strong: #533c49;
+    --c-primary: #f9a8c8;
+    --c-primary-hover: #fbc7db;
+    --c-primary-ink: #fbcfe8;
+    --c-primary-soft: rgba(249, 141, 180, 0.15);
+    --c-accent: #8fd0f5;
+    --grad-surface: linear-gradient(160deg, #2a2029 0%, #221a20 100%);
+    --shadow-glow: 0 8px 28px rgba(249, 141, 180, 0.34);
+  }
+
+  [data-theme='aurora'] {
+    --c-bg: #0a1020;
+    --c-bg-tint: #0f1a30;
+    --c-surface: #141f36;
+    --c-surface-2: #1a2742;
+    --c-surface-3: #22314f;
+    --c-glass: rgba(22, 33, 55, 0.76);
+    --c-text: #e8f0fb;
+    --c-text-2: #a3b4cd;
+    --c-text-3: #6f819c;
+    --c-border: #24334f;
+    --c-border-strong: #33456a;
+    --c-primary: #60a5fa;
+    --c-primary-hover: #7cb5fb;
+    --c-primary-ink: #93c5fd;
+    --c-primary-soft: rgba(96, 165, 250, 0.14);
+    --grad-surface: linear-gradient(160deg, #16223a 0%, #131d33 100%);
+    --shadow-glow: 0 8px 28px rgba(59, 130, 246, 0.4);
+  }
+
+  [data-theme='sakura'] {
+    --c-bg: #170f14;
+    --c-bg-tint: #221520;
+    --c-surface: #261a23;
+    --c-surface-2: #31212d;
+    --c-surface-3: #3d2937;
+    --c-glass: rgba(40, 27, 37, 0.78);
+    --c-text: #fbe8f1;
+    --c-text-2: #cfa8bb;
+    --c-text-3: #9a7488;
+    --c-border: #3d2734;
+    --c-border-strong: #56374a;
+    --c-primary: #f472b6;
+    --c-primary-hover: #f9a8d4;
+    --c-primary-ink: #f9a8d4;
+    --c-primary-soft: rgba(244, 114, 182, 0.15);
+    --grad-surface: linear-gradient(160deg, #2a1c26 0%, #221720 100%);
+    --shadow-glow: 0 8px 28px rgba(244, 114, 182, 0.36);
+  }
+
+  [data-theme='mint'] {
+    --c-bg: #071310;
+    --c-bg-tint: #0d1f1a;
+    --c-surface: #12241e;
+    --c-surface-2: #183028;
+    --c-surface-3: #1f3d33;
+    --c-glass: rgba(20, 37, 31, 0.78);
+    --c-text: #e2f5ec;
+    --c-text-2: #9ec4b4;
+    --c-text-3: #6d8f81;
+    --c-border: #1f3a30;
+    --c-border-strong: #2e5446;
+    --c-primary: #34d399;
+    --c-primary-hover: #6ee7b7;
+    --c-primary-ink: #6ee7b7;
+    --c-primary-soft: rgba(52, 211, 153, 0.15);
+    --grad-surface: linear-gradient(160deg, #152a23 0%, #11211c 100%);
+    --shadow-glow: 0 8px 28px rgba(52, 211, 153, 0.34);
+  }
+
+  [data-theme='dusk'] {
+    --c-bg: #0d0b1a;
+    --c-bg-tint: #151228;
+    --c-surface: #1c1832;
+    --c-surface-2: #241f3d;
+    --c-surface-3: #2e2849;
+    --c-glass: rgba(30, 25, 52, 0.78);
+    --c-text: #ece7fb;
+    --c-text-2: #b3a9d4;
+    --c-text-3: #8078a3;
+    --c-border: #2c2548;
+    --c-border-strong: #40366a;
+    --c-primary: #a78bfa;
+    --c-primary-hover: #c4b5fd;
+    --c-primary-ink: #c4b5fd;
+    --c-primary-soft: rgba(167, 139, 250, 0.15);
+    --grad-surface: linear-gradient(160deg, #201b38 0%, #18142c 100%);
+    --shadow-glow: 0 8px 28px rgba(167, 139, 250, 0.36);
+  }
+
+  [data-theme='graphite'] {
+    --c-bg: #0c0e11;
+    --c-bg-tint: #14171c;
+    --c-surface: #181b21;
+    --c-surface-2: #1f232a;
+    --c-surface-3: #272c34;
+    --c-glass: rgba(26, 29, 35, 0.8);
+    --c-text: #e9ecf0;
+    --c-text-2: #a2aab5;
+    --c-text-3: #737c88;
+    --c-border: #272c34;
+    --c-border-strong: #3a4149;
+    --c-primary: #cbd5e1;
+    --c-primary-hover: #e2e8f0;
+    --c-primary-ink: #e2e8f0;
+    --c-primary-soft: rgba(203, 213, 225, 0.12);
+    --c-accent: #38bdf8;
+    --grad-primary: linear-gradient(135deg, #94a3b8 0%, #e2e8f0 100%);
+    --grad-brand: linear-gradient(120deg, #cbd5e1 0%, #94a3b8 60%, #38bdf8 100%);
+    --grad-surface: linear-gradient(160deg, #1b1e24 0%, #16191e 100%);
+    --shadow-glow: 0 8px 26px rgba(148, 163, 184, 0.26);
+  }
+
+  /*
+   * 石墨主题在深色下渐变是浅灰，所有"渐变底 + 白字"的元素都要反色，
+   * 否则会出现白底白字看不清的情况。
+   */
+  [data-theme='graphite'] .ui-btn--primary,
+  [data-theme='graphite'] .spin-btn,
+  [data-theme='graphite'] .ui-icon-btn--accent,
+  [data-theme='graphite'] .mode-tab.is-active,
+  [data-theme='graphite'] .chip.is-active,
+  [data-theme='graphite'] .wheel-hub:hover {
+    color: #10131a;
+  }
+
+  [data-theme='graphite'] .mode-tab.is-active .mode-tab-index,
+  [data-theme='graphite'] .chip.is-active .chip-count {
+    color: #10131a;
+  }
+
+  [data-theme='graphite'] .mode-tab.is-active .mode-tab-index {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  [data-theme='graphite'] .chip.is-active .chip-count {
+    background: rgba(0, 0, 0, 0.14);
+  }
+}
